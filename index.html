@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário de Tembo — Nicho Ecológico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-200: #5DCAA5;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --blue-50: #E6F1FB;
+    --blue-200: #85B7EB;
+    --blue-400: #378ADD;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --green-50: #EAF3DE;
+    --green-200: #97C459;
+    --green-400: #639922;
+    --green-600: #3B6D11;
+    --pink-50: #FBEAF0;
+    --pink-200: #ED93B1;
+    --pink-400: #D4537E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(160deg, #E1F5EE 0%, #E6F1FB 40%, #EAF3DE 100%);
+    min-height: 100vh;
+    color: #1a2e26;
+  }
+
+  /* HEADER */
+  .project-banner {
+    background: linear-gradient(135deg, var(--teal-600) 0%, var(--blue-600) 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem 1.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .project-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    font-weight: 700;
+    background: rgba(255,255,255,0.15);
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 0.8rem;
+  }
+  .project-title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .project-student {
+    font-size: 1rem;
+    opacity: 0.9;
+    font-weight: 600;
+  }
+  .project-student em { font-style: normal; opacity: 1; font-weight: 800; }
+
+  /* ELEFANTE DECORATIVO SVG */
+  .elephant-deco {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem 0;
+    font-size: 2.5rem;
+    opacity: 0.7;
+  }
+
+  /* NAV */
+  nav {
+    background: white;
+    border-bottom: 3px solid var(--teal-100);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(15,110,86,0.08);
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 1rem 1.2rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--teal-600);
+    background: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--teal-800);
+    border-bottom-color: var(--teal-400);
+    background: var(--teal-50);
+  }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* DIARY ENTRIES */
+  .diary-intro {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 2px solid var(--teal-100);
+    text-align: center;
+  }
+  .diary-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--teal-800);
+    margin-bottom: 0.4rem;
+  }
+  .diary-intro .subtitle {
+    color: var(--teal-400);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .tembo-emoji { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+
+  .entry-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 1.75rem;
+    border: 1.5px solid var(--teal-100);
+    box-shadow: 0 4px 20px rgba(15,110,86,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .entry-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(15,110,86,0.1); }
+  .entry-header {
+    background: linear-gradient(90deg, var(--teal-50), var(--blue-50));
+    padding: 1rem 1.5rem;
+    border-bottom: 1.5px solid var(--teal-100);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .entry-date {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--teal-600);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: white;
+    padding: 0.2rem 0.7rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--teal-200);
+  }
+  .entry-location {
+    font-size: 0.85rem;
+    color: var(--teal-600);
+    font-weight: 600;
+  }
+  .entry-location::before { content: "📍 "; }
+  .entry-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--teal-800);
+    padding: 1.25rem 1.5rem 0.5rem;
+  }
+  .entry-subtitle {
+    font-size: 0.95rem;
+    color: var(--teal-400);
+    font-weight: 700;
+    padding: 0 1.5rem 1rem;
+    font-style: italic;
+  }
+  .entry-narrative {
+    padding: 0 1.5rem 1.25rem;
+    font-size: 0.97rem;
+    line-height: 1.8;
+    color: #2d4a3e;
+  }
+  .science-box {
+    background: linear-gradient(135deg, var(--blue-50), #f0f8ff);
+    border-top: 1.5px solid var(--blue-200);
+    border-left: 4px solid var(--blue-400);
+    padding: 1.25rem 1.5rem;
+    margin: 0;
+  }
+  .science-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--blue-600);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .science-label::before { content: "🔬"; font-size: 0.85rem; }
+  .science-box p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--blue-800);
+  }
+  .ref-tag {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--blue-600);
+    background: white;
+    border: 1px solid var(--blue-200);
+    padding: 0.15rem 0.6rem;
+    border-radius: 8px;
+    font-style: italic;
+  }
+
+  /* STATS GRID */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    padding: 1.25rem 1.5rem;
+    background: var(--teal-50);
+    border-top: 1.5px solid var(--teal-100);
+  }
+  .stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+    border: 1.5px solid var(--teal-100);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--teal-600);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: #5a8070;
+    font-weight: 700;
+    margin-top: 0.3rem;
+    line-height: 1.3;
+  }
+
+  /* NICHE SECTION */
+  .niche-hero {
+    background: linear-gradient(135deg, var(--teal-600), var(--blue-600));
+    border-radius: 20px;
+    padding: 2.5rem;
+    color: white;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .niche-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.6rem;
+  }
+  .niche-hero p { opacity: 0.9; line-height: 1.7; font-size: 0.97rem; max-width: 600px; margin: 0 auto; }
+
+  .niche-dims {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .dim-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.25rem;
+    border: 1.5px solid var(--teal-100);
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .dim-card:hover { transform: translateY(-3px); }
+  .dim-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .dim-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--teal-800);
+    margin-bottom: 0.4rem;
+  }
+  .dim-desc { font-size: 0.82rem; color: #4a7060; line-height: 1.6; }
+
+  .concept-box {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1.5px solid var(--teal-100);
+  }
+  .concept-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--teal-800);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .concept-box p { font-size: 0.9rem; color: #3d5e50; line-height: 1.7; }
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .badge-teal { background: var(--teal-50); color: var(--teal-600); border: 1px solid var(--teal-200); }
+  .badge-blue { background: var(--blue-50); color: var(--blue-600); border: 1px solid var(--blue-200); }
+  .badge-green { background: var(--green-50); color: var(--green-600); border: 1px solid var(--green-200); }
+  .badge-pink { background: var(--pink-50); color: var(--pink-400); border: 1px solid var(--pink-200); }
+
+  /* HABITAT SECTION */
+  .habitat-visual {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    border: 1.5px solid var(--teal-100);
+  }
+  .habitat-banner {
+    background: linear-gradient(90deg, #2d7d52, #1565A0);
+    padding: 1.5rem 2rem;
+    color: white;
+  }
+  .habitat-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+  }
+  .habitat-banner p { opacity: 0.9; font-size: 0.9rem; }
+
+  .habitat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+  }
+  .habitat-item {
+    padding: 1.5rem;
+    border-right: 1px solid var(--teal-100);
+    border-bottom: 1px solid var(--teal-100);
+  }
+  .habitat-item:last-child { border-right: none; }
+  .habitat-emoji { font-size: 2rem; margin-bottom: 0.6rem; }
+  .habitat-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--teal-800);
+    margin-bottom: 0.4rem;
+  }
+  .habitat-item p { font-size: 0.83rem; color: #4a7060; line-height: 1.6; }
+
+  .map-note {
+    background: var(--green-50);
+    border: 1.5px solid var(--green-200);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .map-note-icon { font-size: 2rem; flex-shrink: 0; }
+  .map-note h4 { font-size: 0.95rem; font-weight: 800; color: var(--green-600); margin-bottom: 0.3rem; }
+  .map-note p { font-size: 0.85rem; color: #3a5a20; line-height: 1.7; }
+
+  .conservation-bar {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1.5px solid var(--teal-100);
+  }
+  .conservation-bar h3 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--teal-800);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .bar-label { font-size: 0.82rem; color: #3d5e50; width: 160px; flex-shrink: 0; font-weight: 600; }
+  .bar-track { flex: 1; height: 10px; background: var(--teal-50); border-radius: 10px; overflow: hidden; border: 1px solid var(--teal-100); }
+  .bar-fill { height: 100%; border-radius: 10px; transition: width 1s ease; }
+  .bar-val { font-size: 0.8rem; font-weight: 800; width: 48px; text-align: right; }
+
+  /* SOURCES */
+  .sources-intro {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1.5px solid var(--teal-100);
+    text-align: center;
+  }
+  .sources-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--teal-800);
+    margin-bottom: 0.4rem;
+  }
+  .sources-intro p { font-size: 0.9rem; color: #4a7060; }
+  .source-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.75rem;
+    border: 1.5px solid var(--blue-100, #dde8f7);
+    border-left: 5px solid var(--blue-400);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: transform 0.15s;
+  }
+  .source-card:hover { transform: translateX(3px); }
+  .source-num {
+    background: var(--blue-50);
+    color: var(--blue-600);
+    font-weight: 800;
+    font-size: 0.85rem;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1.5px solid var(--blue-200);
+  }
+  .source-content { flex: 1; }
+  .source-ref { font-size: 0.85rem; color: #2a3e5a; line-height: 1.6; font-style: italic; }
+  .source-concept { font-size: 0.78rem; color: var(--blue-600); font-weight: 700; margin-top: 0.3rem; }
+
+  /* ABOUT */
+  .about-card {
+    background: linear-gradient(135deg, var(--teal-50), var(--blue-50));
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1.5px solid var(--teal-200);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .about-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--teal-800);
+    margin-bottom: 1rem;
+  }
+  .about-card p { font-size: 0.93rem; color: #2d4a3e; line-height: 1.8; max-width: 680px; margin: 0 auto; }
+  .student-name {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: white;
+    background: linear-gradient(135deg, var(--teal-600), var(--blue-600));
+    padding: 0.6rem 1.8rem;
+    border-radius: 30px;
+    font-weight: 700;
+  }
+
+  /* CUTE DECORATIONS */
+  .flower-row {
+    text-align: center;
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+    letter-spacing: 0.3rem;
+    opacity: 0.6;
+  }
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--teal-50);
+    color: var(--teal-600);
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--teal-200);
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* COVER PAGE */
+  #cover-page {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(160deg, #0a3d2e 0%, #0c3d6e 60%, #0a3d2e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  #cover-page.hidden {
+    opacity: 0;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+  .cover-bg-circles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .cover-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.07;
+  }
+  .cover-circle.c1 { width: 600px; height: 600px; background: #5DCAA5; top: -200px; left: -150px; }
+  .cover-circle.c2 { width: 400px; height: 400px; background: #85B7EB; bottom: -120px; right: -100px; }
+  .cover-circle.c3 { width: 250px; height: 250px; background: #ED93B1; top: 40%; right: 5%; }
+  .cover-leaves {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .leaf {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0.18;
+    animation: floatLeaf linear infinite;
+  }
+  @keyframes floatLeaf {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.18; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+  .cover-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    max-width: 680px;
+    width: 100%;
+    animation: coverFadeIn 1s ease 0.2s both;
+  }
+  @keyframes coverFadeIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  .cover-school-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9FE1CB;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+  }
+  .cover-elephant-row {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    animation: bounceEleph 2s ease-in-out infinite;
+  }
+  @keyframes bounceEleph {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .cover-subtitle {
+    font-size: 0.9rem;
+    color: #9FE1CB;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+    font-style: italic;
+  }
+  .cover-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #5DCAA5, transparent);
+    margin: 0 auto 2.5rem;
+  }
+  .cover-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .cover-info-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 1.25rem 1rem;
+    backdrop-filter: blur(4px);
+  }
+  .cover-info-role {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #9FE1CB;
+    margin-bottom: 0.4rem;
+  }
+  .cover-info-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: white;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .cover-enter-btn {
+    background: linear-gradient(135deg, #1D9E75, #185FA5);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(29,158,117,0.4);
+  }
+  .cover-enter-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 32px rgba(29,158,117,0.5);
+  }
+  .cover-enter-btn:active { transform: scale(0.98); }
+  .cover-enter-hint {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.8rem;
+  }
+  .cover-year {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* SCROLLBAR CUSTOM */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--teal-50); }
+  ::-webkit-scrollbar-thumb { background: var(--teal-200); border-radius: 3px; }
+
+  /* NICHO DIAGRAM CONTAINER */
+  .niche-diagram {
+    background: white;
+    border-radius: 18px;
+    padding: 1.5rem;
+    border: 1.5px solid var(--teal-100);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+  .niche-diagram svg { max-width: 100%; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    background: var(--teal-800);
+    color: white;
+    font-size: 0.85rem;
+    opacity: 0.95;
+  }
+  footer strong { color: var(--teal-100); }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div id="cover-page">
+  <div class="cover-bg-circles">
+    <div class="cover-circle c1"></div>
+    <div class="cover-circle c2"></div>
+    <div class="cover-circle c3"></div>
+  </div>
+  <div class="cover-leaves" id="coverLeaves"></div>
+  <div class="cover-inner">
+    <div class="cover-school-label">🌿 Projeto de Biologia · Ecologia</div>
+    <div class="cover-elephant-row">🐘</div>
+    <div class="cover-title">Diário de Tembo</div>
+    <div class="cover-subtitle">Nicho Ecológico Interativo · Loxodonta africana</div>
+    <div class="cover-divider"></div>
+    <div class="cover-info-grid">
+      <div class="cover-info-card">
+        <div class="cover-info-role">👩‍🎓 Estudante</div>
+        <div class="cover-info-name">Manuela de Santis Magalhães</div>
+      </div>
+      <div class="cover-info-card">
+        <div class="cover-info-role">👩‍🏫 Professora</div>
+        <div class="cover-info-name">Tamires Ito Ferreira</div>
+      </div>
+    </div>
+    <button class="cover-enter-btn" onclick="enterProject()">🌿 Entrar no Projeto</button>
+    <div class="cover-enter-hint">clique para explorar o diário do Tembo</div>
+  </div>
+  <div class="cover-year">2025 · Biologia · Nicho Ecológico</div>
+</div>
+
+<div class="project-banner">
+  <div class="project-label">🌿 Projeto de Biologia</div>
+  <div class="project-title-main">Diário de Tembo</div>
+  <div class="project-student">Apresentado pela estudante <em>Manuela de Santis Magalhães</em></div>
+  <div class="elephant-deco">🌿 🐘 🌿 🐘 🌿</div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('diario')">📖 Diário</button>
+    <button class="nav-btn" onclick="showSection('nicho')">🔬 Nicho Ecológico</button>
+    <button class="nav-btn" onclick="showSection('habitat')">🌍 Habitat</button>
+    <button class="nav-btn" onclick="showSection('fontes')">📚 Fontes</button>
+    <button class="nav-btn" onclick="showSection('sobre')">✨ Sobre o Projeto</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- DIÁRIO -->
+<div id="diario" class="section active">
+  <div class="diary-intro">
+    <span class="tembo-emoji">🐘</span>
+    <h1>Diário de Tembo</h1>
+    <p class="subtitle">Elefante africano · Loxodonta africana · Notas sobre meu lugar no mundo</p>
+  </div>
+
+  <!-- Entrada 1 -->
+  <article class="entry-card">
+    <div class="entry-header">
+      <span class="entry-date">🌅 14 de novembro</span>
+      <span class="entry-location">Savana do Amboseli</span>
+    </div>
+    <div class="entry-title">Nicho Ecológico</div>
+    <div class="entry-subtitle">"Quem sou eu nesse grande teatro da vida?"</div>
+    <p class="entry-narrative">Hoje andei 23 quilômetros em busca de água. Enquanto caminhava, pensei: por que existo exatamente assim? Por que como o que como, vivo onde vivo, faço o que faço? Os humanos chamam isso de <strong>"nicho ecológico"</strong> — o papel único que eu desempenho neste ecossistema. Não é só onde moro. É o que como, quando durmo, com quem interajo, e como transformo tudo ao meu redor.</p>
+    <div class="science-box">
+      <div class="science-label">Ciência por trás disso</div>
+      <p>O nicho ecológico, conceito formalizado por G. Evelyn Hutchinson (1957), descreve um hiperespaço n-dimensional de variáveis ambientais dentro do qual uma espécie pode sobreviver e se reproduzir. Inclui dimensões abióticas (temperatura, disponibilidade hídrica) e bióticas (interações com outras espécies).</p>
+      <span class="ref-tag">Hutchinson, G.E. (1957). Cold Spring Harbor Symposia on Quantitative Biology, 22, 415–427.</span>
+    </div>
+  </article>
+
+  <!-- Entrada 2 -->
+  <article class="entry-card">
+    <div class="entry-header">
+      <span class="entry-date">🌿 15 de novembro</span>
+      <span class="entry-location">Margem do rio Ewaso</span>
+    </div>
+    <div class="entry-title">Dieta & Função</div>
+    <div class="entry-subtitle">"Eu sou um jardineiro gigante"</div>
+    <p class="entry-narrative">Comi hoje: capim-elefante, cascas de acácia, raízes e frutos de baobá. Sabe o que é incrível? Meu estômago não digere tudo — então espalho sementes por quilômetros enquanto caminho. Os humanos chamam isso de <strong>"dispersão zoocórica"</strong>. Sou literalmente um plantador de florestas sem saber!</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">150 kg</div>
+        <div class="stat-label">Biomassa consumida por dia</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">25 km</div>
+        <div class="stat-label">Distância percorrida por dia</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">335+</div>
+        <div class="stat-label">Espécies de sementes dispersas</div>
+      </div>
+    </div>
+    <div class="science-box">
+      <div class="science-label">Ciência por trás disso</div>
+      <p>Elefantes africanos consomem até 150–200 kg de biomassa vegetal por dia. Seu sistema digestivo de baixa eficiência (~44%) é uma adaptação evolutiva que maximiza a dispersão de sementes: mais de 335 espécies vegetais têm seus propágulos dispersos por elefantes (<em>megadispersão</em>).</p>
+      <span class="ref-tag">Campos-Arceiz & Blake (2011). Acta Oecologica, 37(6), 542–553.</span>
+    </div>
+  </article>
+
+  <!-- Entrada 3 -->
+  <article class="entry-card">
+    <div class="entry-header">
+      <span class="entry-date">🌙 16 de novembro</span>
+      <span class="entry-location">Acampamento noturno</span>
+    </div>
+    <div class="entry-title">Comportamento Social</div>
+    <div class="entry-subtitle">"A matriarca sabe de tudo"</div>
+    <p class="entry-narrative">Avó Naomi nos guiou hoje até uma fonte de água que eu nunca tinha visto antes. Ela tem 58 anos e guarda na memória décadas de seca, chuva, e localização de recursos. Sem ela, meu nicho se tornaria muito mais estreito — não conseguiria explorar tanta área ou conhecer tantos recursos.</p>
+    <div class="science-box">
+      <div class="science-label">Ciência por trás disso</div>
+      <p>Estudos com GPS em manadas mostram que a experiência da matriarca amplia o nicho espacial do grupo. Manadas lideradas por fêmeas mais velhas (&gt;45 anos) têm <em>home ranges</em> 50% maiores e mostram menor sobreposição de recursos em períodos de seca, reduzindo competição intraespecífica.</p>
+      <span class="ref-tag">McComb et al. (2011). Proc. Royal Society B, 278(1722), 3270–3276.</span>
+    </div>
+  </article>
+
+  <!-- Entrada 4 -->
+  <article class="entry-card">
+    <div class="entry-header">
+      <span class="entry-date">☀️ 17 de novembro</span>
+      <span class="entry-location">Floresta de mopane</span>
+    </div>
+    <div class="entry-title">Competição</div>
+    <div class="entry-subtitle">"Os hipopótamos também querem esse rio"</div>
+    <p class="entry-narrative">Vi hoje três hipopótamos no trecho do rio onde costumo beber. Ficamos nos olhando. Eles ficam na água, eu fico na beira. Dividimos o recurso sem guerra — porque nossos nichos, mesmo sobrepostos no espaço, divergem no tempo e no modo de uso. Isso me fascina.</p>
+    <div class="science-box">
+      <div class="science-label">Ciência por trás disso</div>
+      <p>O Princípio da Exclusão Competitiva (Gause, 1934) postula que duas espécies com nichos idênticos não coexistem indefinidamente. Na savana africana, elefantes e hipopótamos coexistem por <em>partição temporal e de microhabitat</em> do recurso hídrico, exemplificando diferenciação de nicho.</p>
+      <span class="ref-tag">Gause, G.F. (1934). The Struggle for Existence. Williams & Wilkins, Baltimore.</span>
+    </div>
+  </article>
+
+  <!-- Entrada 5 -->
+  <article class="entry-card">
+    <div class="entry-header">
+      <span class="entry-date">🌡️ 18 de novembro</span>
+      <span class="entry-location">Planície sazonalmente inundável</span>
+    </div>
+    <div class="entry-title">Sazonalidade</div>
+    <div class="entry-subtitle">"Minha rotina muda com as chuvas"</div>
+    <p class="entry-narrative">Na estação seca, meu nicho encolhe. Fico próximo de rios permanentes, comprimido com outros animais. Na estação chuvosa, explodo em área — posso ir a lugares que ficam meses inacessíveis. Esse pulso sazonal define quem sou ecologicamente em cada época do ano.</p>
+    <div class="science-box">
+      <div class="science-label">Ciência por trás disso</div>
+      <p>Estudos de telemetria por satélite em 14 populações africanas mostram que elefantes reduzem seus <em>home ranges</em> em até 65% durante a estação seca, concentrando-se em raio de 10 km de fontes d'água permanentes. Isso cria sobreposição interespecífica intensa — o chamado <em>"nicho de seca"</em>.</p>
+      <span class="ref-tag">Loarie et al. (2009). PloS ONE, 4(6), e5701.</span>
+    </div>
+  </article>
+
+  <!-- Entrada 6 -->
+  <article class="entry-card">
+    <div class="entry-header">
+      <span class="entry-date">🌲 19 de novembro</span>
+      <span class="entry-location">Floresta de brachystegia</span>
+    </div>
+    <div class="entry-title">Engenheiro de Ecossistema</div>
+    <div class="entry-subtitle">"Eu sou o motivo pelo qual existem clareiras"</div>
+    <p class="entry-narrative">Cada árvore que derrubei — e derrubei muitas — criou espaço para capim, que alimentou zebras, que alimentaram leões. Meu nicho se conecta ao nicho de centenas de outras espécies. Os humanos me chamam de <strong>"espécie engenheira"</strong>. Remova-me e o ecossistema se reorganiza completamente.</p>
+    <div class="science-box">
+      <div class="science-label">Ciência por trás disso</div>
+      <p>Jones et al. (1994) definem engenheiros de ecossistema como organismos que modulam a disponibilidade de recursos para outras espécies modificando habitats. Densidades acima de 0,5 elefantes/km² transformam florestas em savanas arbustivas, aumentando a riqueza de herbáceas em até 40%.</p>
+      <span class="ref-tag">Jones, Lawton & Shachak (1994). Oikos, 69(3), 373–386. · Asner et al. (2009). Journal of Ecology, 97(6).</span>
+    </div>
+  </article>
+</div>
+
+<!-- NICHO ECOLÓGICO -->
+<div id="nicho" class="section">
+  <div class="niche-hero">
+    <div style="font-size:3rem;margin-bottom:0.8rem">🔬 🐘 🌿</div>
+    <h2>O Nicho Ecológico de Tembo</h2>
+    <p>O nicho ecológico não é apenas "onde" um organismo vive — é a totalidade de condições ambientais e interações biológicas que definem sua existência. Para Tembo, são pelo menos 5 dimensões simultâneas.</p>
+  </div>
+
+  <div class="section-tag">🏗️ Conceitos Fundamentais</div>
+
+  <div class="niche-dims">
+    <div class="dim-card">
+      <div class="dim-icon">🌡️</div>
+      <div class="dim-title">Dimensões Abióticas</div>
+      <div class="dim-desc">Temperatura da savana (15–38°C), disponibilidade hídrica sazonal, tipo de solo e topografia do terreno.</div>
+    </div>
+    <div class="dim-card">
+      <div class="dim-icon">🦁</div>
+      <div class="dim-title">Dimensões Bióticas</div>
+      <div class="dim-desc">Relações com predadores, competidores (hipopótamos, rinocerontes) e presas vegetais.</div>
+    </div>
+    <div class="dim-card">
+      <div class="dim-icon">🌿</div>
+      <div class="dim-title">Recursos Alimentares</div>
+      <div class="dim-desc">Capim-elefante, cascas de acácia, frutos de baobá, raízes e folhas — 150 kg por dia.</div>
+    </div>
+    <div class="dim-card">
+      <div class="dim-icon">🗺️</div>
+      <div class="dim-title">Nicho Espacial</div>
+      <div class="dim-desc">Home range de até 6.000 km², transitando entre savana, floresta e zonas hídricase.</div>
+    </div>
+    <div class="dim-card">
+      <div class="dim-icon">🌙</div>
+      <div class="dim-title">Nicho Temporal</div>
+      <div class="dim-desc">Ativo principalmente ao amanhecer e entardecer; padrões sazonais ditados pela chuva.</div>
+    </div>
+  </div>
+
+  <div class="section-tag">📖 Nicho Fundamental vs. Realizado</div>
+
+  <div class="concept-box">
+    <h3><span class="badge badge-teal">Nicho Fundamental</span> O potencial máximo</h3>
+    <p>É o hiperespaço completo de condições nas quais Tembo poderia sobreviver em teoria — sem considerar concorrentes, predadores ou barreiras geográficas. Inclui toda savana e floresta africana potencialmente habitável.</p>
+  </div>
+  <div class="concept-box">
+    <h3><span class="badge badge-blue">Nicho Realizado</span> O que de fato ocupa</h3>
+    <p>É o subconjunto real do nicho fundamental que Tembo efetivamente ocupa, dado que outros organismos competem pelos mesmos recursos. A fragmentação de habitat reduziu para ~30% do nicho fundamental original.</p>
+  </div>
+  <div class="concept-box">
+    <h3><span class="badge badge-green">Espécie Engenheira</span> Moldando o próprio nicho</h3>
+    <p>Tembo não apenas ocupa um nicho — ele o cria para outras espécies. Ao derrubar árvores, escavar poços e compactar solos, modifica fisicamente o ecossistema criando recursos para dezenas de outras espécies.</p>
+  </div>
+  <div class="concept-box">
+    <h3><span class="badge badge-pink">Megadispersão</span> Jardim em movimento</h3>
+    <p>Com eficiência digestiva de apenas 44%, Tembo dispersa sementes de 335+ espécies vegetais ao longo de seus 25 km diários, funcionando como vetor essencial de regeneração florestal em escalas de paisagem.</p>
+  </div>
+
+  <div class="niche-diagram">
+    <svg width="100%" viewBox="0 0 680 360" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>Diagrama do nicho ecológico multidimensional de Tembo</title>
+      <desc>Representação visual do nicho fundamental (maior elipse azul) e nicho realizado (menor elipse verde) com dimensões do nicho ao redor</desc>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <!-- Nicho fundamental -->
+      <ellipse cx="340" cy="185" rx="200" ry="130" fill="#E6F1FB" stroke="#378ADD" stroke-width="2" stroke-dasharray="8,4"/>
+      <!-- Nicho realizado -->
+      <ellipse cx="340" cy="185" rx="120" ry="78" fill="#E1F5EE" stroke="#1D9E75" stroke-width="2.5"/>
+      <!-- Labels centrais -->
+      <text x="340" y="172" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="13" font-weight="800" fill="#085041">Nicho Realizado</text>
+      <text x="340" y="190" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="11" fill="#0F6E56">(com competição)</text>
+      <text x="340" y="290" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="12" font-weight="700" fill="#185FA5" font-style="italic">Nicho Fundamental (potencial máximo)</text>
+      <!-- Dimensão: Temperatura -->
+      <text x="60" y="90" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="11" font-weight="700" fill="#0F6E56">🌡️ Temperatura</text>
+      <text x="60" y="104" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="10" fill="#3a8060">15–38°C</text>
+      <line x1="100" y1="96" x2="155" y2="125" stroke="#9FE1CB" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Dimensão: Água -->
+      <text x="620" y="90" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="11" font-weight="700" fill="#0F6E56">💧 Água</text>
+      <text x="620" y="104" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="10" fill="#3a8060">Sazonal</text>
+      <line x1="582" y1="96" x2="525" y2="125" stroke="#9FE1CB" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Dimensão: Alimento -->
+      <text x="60" y="210" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="11" font-weight="700" fill="#185FA5">🌿 Alimento</text>
+      <text x="60" y="224" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="10" fill="#378ADD">150 kg/dia</text>
+      <line x1="100" y1="216" x2="155" y2="205" stroke="#85B7EB" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Dimensão: Competição -->
+      <text x="620" y="210" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="11" font-weight="700" fill="#185FA5">⚔️ Competição</text>
+      <text x="620" y="224" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="10" fill="#378ADD">Hipop. · Rinocer.</text>
+      <line x1="580" y1="216" x2="525" y2="205" stroke="#85B7EB" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Dimensão: Espaço -->
+      <text x="340" y="46" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="11" font-weight="700" fill="#639922">🗺️ Nicho Espacial</text>
+      <text x="340" y="60" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="10" fill="#3B6D11">Savana · Floresta · Rios</text>
+      <line x1="340" y1="68" x2="340" y2="92" stroke="#C0DD97" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Fonte -->
+      <text x="340" y="340" text-anchor="middle" font-family="'Nunito', sans-serif" font-size="10" fill="#888" font-style="italic">Hutchinson, 1957 · Whittaker et al., 1973</text>
+    </svg>
+  </div>
+</div>
+
+<!-- HABITAT -->
+<div id="habitat" class="section">
+  <div class="habitat-visual">
+    <div class="habitat-banner">
+      <h2>🌍 Onde Tembo Vive</h2>
+      <p>O habitat de Loxodonta africana abrange múltiplas formações vegetais ao sul do Saara</p>
+    </div>
+    <div class="habitat-grid">
+      <div class="habitat-item">
+        <div class="habitat-emoji">🌾</div>
+        <h4>Savana arborizada</h4>
+        <p>Habitat primário. Mosaico de gramíneas e árvores esparsas com abundância de recursos alimentares.</p>
+      </div>
+      <div class="habitat-item">
+        <div class="habitat-emoji">🌲</div>
+        <h4>Floresta de mopane</h4>
+        <p>Rica em casca e folhagem. Elefantes a transformam ativamente em savana arbustiva.</p>
+      </div>
+      <div class="habitat-item">
+        <div class="habitat-emoji">💧</div>
+        <h4>Zonas ripárias</h4>
+        <p>Essenciais na estação seca. Rios permanentes são o núcleo do nicho de seca.</p>
+      </div>
+      <div class="habitat-item">
+        <div class="habitat-emoji">🌵</div>
+        <h4>Campos semi-áridos</h4>
+        <p>Explorados na estação chuvosa quando riachos temporários tornam-se acessíveis.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-note">
+    <div class="map-note-icon">📊</div>
+    <div>
+      <h4>Distribuição atual e status de conservação</h4>
+      <p>Historicamente, elefantes africanos cobriam quase todo o continente. Hoje, a população está estimada em 415.000 indivíduos em 37 países, com área de ocorrência de 4,7 milhões de km². Apenas ~30% do nicho fundamental original permanece acessível em razão da fragmentação de habitat. Status IUCN: <strong>Vulnerável (VU)</strong>.</p>
+      <span class="ref-tag">Thouless et al. (2016). African Elephant Status Report. IUCN, Gland, Switzerland.</span>
+    </div>
+  </div>
+
+  <div class="conservation-bar">
+    <h3>📉 Indicadores de conservação</h3>
+    <div class="bar-row">
+      <span class="bar-label">Nicho original acessível</span>
+      <div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#E24B4A,#BA7517)"></div></div>
+      <span class="bar-val" style="color:#A32D2D">30%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">Redução do home range (seca)</span>
+      <div class="bar-track"><div class="bar-fill" style="width:65%;background:linear-gradient(90deg,#EF9F27,#BA7517)"></div></div>
+      <span class="bar-val" style="color:#854F0B">65%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">Eficiência digestiva</span>
+      <div class="bar-track"><div class="bar-fill" style="width:44%;background:linear-gradient(90deg,#5DCAA5,#1D9E75)"></div></div>
+      <span class="bar-val" style="color:#0F6E56">44%</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">Aumento de herbáceas (engenharia)</span>
+      <div class="bar-track"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,#97C459,#639922)"></div></div>
+      <span class="bar-val" style="color:#3B6D11">+40%</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:2rem">
+    <div class="stat-card">
+      <div class="stat-number" style="color:var(--blue-600)">4,7M</div>
+      <div class="stat-label">km² de área de ocorrência atual</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color:var(--teal-600)">415 mil</div>
+      <div class="stat-label">Indivíduos estimados (2016)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color:var(--green-400)">37</div>
+      <div class="stat-label">Países de ocorrência</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color:#D85A30">VU</div>
+      <div class="stat-label">Status IUCN — Vulnerável</div>
+    </div>
+  </div>
+</div>
+
+<!-- FONTES -->
+<div id="fontes" class="section">
+  <div class="sources-intro">
+    <div style="font-size:2.5rem;margin-bottom:0.5rem">📚</div>
+    <h2>Fontes Científicas</h2>
+    <p>Toda a ciência por trás do diário de Tembo é baseada em literatura revisada por pares</p>
+  </div>
+
+  <div class="section-tag">📖 Referências Bibliográficas</div>
+
+  <div class="source-card">
+    <div class="source-num">1</div>
+    <div class="source-content">
+      <p class="source-ref">Hutchinson, G.E. (1957). Concluding remarks. <em>Cold Spring Harbor Symposia on Quantitative Biology</em>, 22, 415–427.</p>
+      <p class="source-concept">→ Definição clássica de nicho ecológico multidimensional</p>
+    </div>
+  </div>
+  <div class="source-card">
+    <div class="source-num">2</div>
+    <div class="source-content">
+      <p class="source-ref">Gause, G.F. (1934). <em>The Struggle for Existence</em>. Williams & Wilkins, Baltimore.</p>
+      <p class="source-concept">→ Princípio da exclusão competitiva</p>
+    </div>
+  </div>
+  <div class="source-card">
+    <div class="source-num">3</div>
+    <div class="source-content">
+      <p class="source-ref">Whittaker, R.H., Levin, S.A. & Root, R.B. (1973). Niche, habitat, and ecotope. <em>The American Naturalist</em>, 107(955), 321–338.</p>
+      <p class="source-concept">→ Distinção entre nicho fundamental e realizado</p>
+    </div>
+  </div>
+  <div class="source-card">
+    <div class="source-num">4</div>
+    <div class="source-content">
+      <p class="source-ref">Jones, C.G., Lawton, J.H. & Shachak, M. (1994). Organisms as ecosystem engineers. <em>Oikos</em>, 69(3), 373–386.</p>
+      <p class="source-concept">→ Conceito de espécie engenheira de ecossistema</p>
+    </div>
+  </div>
+  <div class="source-card">
+    <div class="source-num">5</div>
+    <div class="source-content">
+      <p class="source-ref">Campos-Arceiz, A. & Blake, S. (2011). Megagardeners of the forest — the role of elephants in seed dispersal. <em>Acta Oecologica</em>, 37(6), 542–553.</p>
+      <p class="source-concept">→ Dispersão de sementes por elefantes (megadispersão)</p>
+    </div>
+  </div>
+  <div class="source-card">
+    <div class="source-num">6</div>
+    <div class="source-content">
+      <p class="source-ref">McComb, K. et al. (2011). Leadership in elephants: the adaptive value of age. <em>Proceedings of the Royal Society B</em>, 278(1722), 3270–3276.</p>
+      <p class="source-concept">→ Papel da matriarca na ampliação do nicho espacial</p>
+    </div>
+  </div>
+  <div class="source-card">
+    <div class="source-num">7</div>
+    <div class="source-content">
+      <p class="source-ref">Loarie, S.R. et al. (2009). Elephant seasonal vegetation preferences across dry and wet savannas. <em>PloS ONE</em>, 4(6), e5701.</p>
+      <p class="source-concept">→ Variação sazonal de home range</p>
+    </div>
+  </div>
+  <div class="source-card">
+    <div class="source-num">8</div>
+    <div class="source-content">
+      <p class="source-ref">Asner, G.P. et al. (2009). Large-scale impacts of elephants on the African savannas. <em>Journal of Ecology</em>, 97(6), 1166–1174.</p>
+      <p class="source-concept">→ Impacto de elefantes na estrutura de vegetação</p>
+    </div>
+  </div>
+  <div class="source-card">
+    <div class="source-num">9</div>
+    <div class="source-content">
+      <p class="source-ref">Owen-Smith, N. (1988). <em>Megaherbivores: The influence of very large body size on ecology</em>. Cambridge University Press.</p>
+      <p class="source-concept">→ Ecologia comparada de megaherbívoros</p>
+    </div>
+  </div>
+  <div class="source-card">
+    <div class="source-num">10</div>
+    <div class="source-content">
+      <p class="source-ref">Thouless, C.R. et al. (2016). <em>African Elephant Status Report 2016</em>. IUCN/SSC African Elephant Specialist Group. IUCN, Gland, Switzerland.</p>
+      <p class="source-concept">→ Distribuição geográfica e status de conservação</p>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<div id="sobre" class="section">
+  <div class="about-card">
+    <div style="font-size:3rem;margin-bottom:1rem">🐘 🌿 🔬</div>
+    <h2>Sobre Este Projeto</h2>
+    <p>Este diário usa a narrativa de primeira pessoa de Tembo, um elefante africano fictício, como veículo pedagógico para explorar conceitos centrais da ecologia de nichos: nicho fundamental vs. realizado, partição de recursos, engenharia de ecossistema, dispersão de propágulos e variação sazonal de habitat.</p>
+    <br>
+    <p>Todos os dados científicos referenciados são reais e baseados em literatura revisada por pares. Os conceitos abordados correspondem ao currículo de ecologia do ensino médio e introdução universitária à biologia.</p>
+    <div class="student-name">🌸 Manuela de Santis Magalhães 🌸</div>
+  </div>
+
+  <div class="flower-row">🌿 🌸 🐘 🌸 🌿</div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+    <div class="concept-box" style="text-align:center">
+      <div style="font-size:2rem;margin-bottom:0.5rem">🧪</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--teal-800);font-weight:700;margin-bottom:0.4rem">Disciplina</div>
+      <p style="font-size:0.85rem;color:#4a7060">Biologia — Ecologia</p>
+    </div>
+    <div class="concept-box" style="text-align:center">
+      <div style="font-size:2rem;margin-bottom:0.5rem">📖</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--teal-800);font-weight:700;margin-bottom:0.4rem">Tema central</div>
+      <p style="font-size:0.85rem;color:#4a7060">Nicho Ecológico Multidimensional</p>
+    </div>
+    <div class="concept-box" style="text-align:center">
+      <div style="font-size:2rem;margin-bottom:0.5rem">🔍</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--teal-800);font-weight:700;margin-bottom:0.4rem">Espécie estudada</div>
+      <p style="font-size:0.85rem;color:#4a7060">Loxodonta africana</p>
+    </div>
+    <div class="concept-box" style="text-align:center">
+      <div style="font-size:2rem;margin-bottom:0.5rem">📚</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--teal-800);font-weight:700;margin-bottom:0.4rem">Fontes</div>
+      <p style="font-size:0.85rem;color:#4a7060">10 publicações científicas peer-reviewed</p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div style="font-size:1.5rem;margin-bottom:0.5rem">🐘 🌿 🐘</div>
+  <strong>Diário de Tembo</strong> — Projeto de Biologia<br>
+  <strong>Manuela de Santis Magalhães</strong> · Loxodonta africana · Nicho Ecológico
+</footer>
+
+<script>
+function enterProject() {
+  document.getElementById('cover-page').classList.add('hidden');
+  setTimeout(() => { document.getElementById('cover-page').style.display = 'none'; }, 850);
+}
+
+(function spawnLeaves() {
+  const container = document.getElementById('coverLeaves');
+  const emojis = ['🌿','🍃','🌱','🍀','🌾','🌸'];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'leaf';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.animationDuration = (12 + Math.random() * 16) + 's';
+    el.style.animationDelay = (Math.random() * 14) + 's';
+    el.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    container.appendChild(el);
+  }
+})();
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const map = ['diario','nicho','habitat','fontes','sobre'];
+  btns[map.indexOf(id)].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
